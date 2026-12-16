@@ -1,0 +1,23 @@
+
+login_cases:
+
+  - case_id: TC002_wrong_password
+    title: "TC002：正确用户名，错误密码"
+    username: "${USERNAME}"
+    password: "WrongPass_TC002_123!"
+    check_type: "toast"
+    expected_message: "密码"
+
+  - case_id: TC003_empty_username
+    title: "TC003：用户名为空"
+    username: ""
+    password: "${PASSWORD}"
+    check_type: "username"
+    expected_message: "请输入您的账号"
+
+  - case_id: TC004_empty_password
+    title: "TC004：密码为空"
+    username: "${USERNAME}"
+    password: ""
+    check_type: "password"
+    expected_message: "请输入您的密码"

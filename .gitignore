@@ -1,0 +1,23 @@
+# Python 虚拟环境
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# PyCharm
+.idea/
+
+# 测试报告及日志
+reports/*
+!reports/.gitkeep
+logs/
+allure-results/
+allure-report/
+
+# 敏感配置
+.env
+.env.*
+!.env.example
