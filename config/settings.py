@@ -2,6 +2,7 @@
 import os
 
 BASE_URL = os.getenv("RUOYI_BASE_URL", "http://localhost:8081").rstrip("/")
+API_BASE_URL = os.getenv("RUOYI_API_BASE_URL", "http://localhost:8080").rstrip("/")
 USERNAME = os.getenv("RUOYI_USERNAME", "admin")
 PASSWORD = os.getenv("RUOYI_PASSWORD", "admin123")
 

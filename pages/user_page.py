@@ -498,6 +498,18 @@ class UserPage(BasePage):
             f"[.//td[3]//a[normalize-space()='{username}']]"
         )
 
+    def get_user_nickname(self, username):
+        """获取指定用户在列表中显示的昵称"""
+
+        row_locator = self.get_user_row_locator(username)
+
+        nickname_locator = (
+            By.XPATH,
+            row_locator[1] + "/td[4]"
+        )
+
+        return self.get_text(nickname_locator)
+
     def get_delete_button_locator(self, username):
         """根据用户名动态生成删除按钮定位器"""
 
