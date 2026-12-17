@@ -12,6 +12,12 @@ logger = get_logger()
 LOGIN_CASES = load_yaml("login_data.yaml")["login_cases"]
 
 
+
+pytestmark = [
+    pytest.mark.ui,
+    pytest.mark.regression
+]
+
 @allure.epic("若依后台管理系统")
 @allure.feature("登录模块")
 @allure.story("正常登录")

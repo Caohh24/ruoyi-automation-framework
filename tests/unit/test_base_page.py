@@ -16,7 +16,7 @@ from pages.base_page import BasePage
 
 LOCATOR = (By.ID, "demo")
 
-
+pytestmark = pytest.mark.unit
 @pytest.fixture
 def page():
     """创建不依赖真实浏览器的页面对象"""

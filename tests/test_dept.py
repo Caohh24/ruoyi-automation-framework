@@ -12,7 +12,10 @@ from factories.data_factory import (
     make_dept_family_data
 )
 
-
+pytestmark = [
+    pytest.mark.ui,
+    pytest.mark.regression
+]
 
 def make_missing_dept_keyword():
     """生成极不可能存在的部门查询关键词"""

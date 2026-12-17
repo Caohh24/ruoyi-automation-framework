@@ -11,6 +11,11 @@ from selenium.webdriver.support import expected_conditions as EC
 from pages.user_page import UserPage
 from factories.data_factory import make_valid_user_data
 
+pytestmark = [
+    pytest.mark.ui,
+    pytest.mark.regression
+]
+
 @allure_case(
     feature="用户管理模块",
     story="登录前置条件验证",

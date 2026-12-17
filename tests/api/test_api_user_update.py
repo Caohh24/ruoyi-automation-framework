@@ -1,8 +1,9 @@
-
+import pytest
 import allure
 from uuid import uuid4
 
-
+@pytest.mark.api
+@pytest.mark.regression
 @allure.feature("用户管理接口")
 class TestApiUserUpdate:
 

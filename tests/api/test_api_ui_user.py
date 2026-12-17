@@ -1,9 +1,10 @@
-
+import pytest
 import allure
 
 from pages.user_page import UserPage
 
-
+@pytest.mark.api
+@pytest.mark.regression
 @allure.epic("若依后台管理系统")
 @allure.feature("API + UI 混合自动化")
 class TestApiUiUser:

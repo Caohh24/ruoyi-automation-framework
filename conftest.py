@@ -23,7 +23,20 @@ logger = get_logger()
 def driver():
 
     options = webdriver.ChromeOptions()
-    options.add_argument("--start-maximized")
+
+    # 读取无头模式配置，默认关闭
+    headless = os.getenv(
+        "HEADLESS", "false"
+    ).lower() == "true"
+
+    if headless:
+        # 无头模式
+        options.add_argument("--headless=new")
+        options.add_argument("--window-size=1920,1080")
+    else:
+        # 正常显示浏览器
+        options.add_argument("--start-maximized")
+
     driver = webdriver.Chrome(options=options)
 
 

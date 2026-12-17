@@ -7,6 +7,10 @@ from pages.role_page import RolePage
 from utils.allure_decorators import allure_case
 from factories.data_factory import make_valid_role_data
 
+pytestmark = [
+    pytest.mark.ui,
+    pytest.mark.regression
+]
 
 
 @allure_case(

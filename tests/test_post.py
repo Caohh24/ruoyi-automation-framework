@@ -7,6 +7,10 @@ from pages.post_page import PostPage
 from utils.allure_decorators import allure_case
 from factories.data_factory import make_valid_post_data
 
+pytestmark = [
+    pytest.mark.ui,
+    pytest.mark.regression
+]
 
 
 

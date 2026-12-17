@@ -1,9 +1,12 @@
 
 import allure
+import pytest
 
 from api.login_api import LoginApi
 
-
+@pytest.mark.api
+@pytest.mark.regression
+@pytest.mark.smoke
 def test_api_login_success():
 
     login_api = LoginApi()

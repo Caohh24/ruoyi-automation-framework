@@ -9,7 +9,7 @@ from factories.data_factory import (
     make_dept_family_data
 )
 
-
+pytestmark = pytest.mark.unit
 @pytest.mark.parametrize(
     "factory, field, prefix",
     [

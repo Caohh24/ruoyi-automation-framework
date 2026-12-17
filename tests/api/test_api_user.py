@@ -1,7 +1,10 @@
 
 import allure
+import pytest
 
 
+@pytest.mark.api
+@pytest.mark.regression
 def test_api_get_user_list(user_api):
 
     with allure.step("调用用户列表查询接口"):
