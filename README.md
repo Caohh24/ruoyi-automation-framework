@@ -402,3 +402,8 @@ allure open reports/allure-report
 | `teardown` 报错 | 按用户名、岗位编码或部门层级检查清理日志，确认是否有残留数据、子节点依赖或并发改动 |
 | 本地能运行，Jenkins 找不到包或浏览器 | 核对工作区提交、虚拟环境解释器、依赖标记、服务账号的驱动访问权限和 `HEADLESS` 设置 |
 | 报告为空或仍显示上次结果 | 对照本次构建是否执行到 pytest、JSON 生成时间，以及插件 Results 路径是否对应本次工作区 |
+
+## License
+
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
