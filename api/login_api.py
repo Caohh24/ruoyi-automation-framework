@@ -19,8 +19,8 @@ class LoginApi(BaseApi):
 
         # 1. 准备登录参数
         login_data = {
-            "username": username or USERNAME,
-            "password": password or PASSWORD,
+            "username": USERNAME if username is None else username,
+            "password": PASSWORD if password is None else password,
             "code": "",
             "uuid": ""
         }
@@ -58,3 +58,32 @@ class LoginApi(BaseApi):
 
         # 8. 返回 Token
         return token
+
+
+    def logout(self):
+        """退出若依登录，并清理客户端认证请求头"""
+
+        # 1. 调用若依退出登录接口
+        response = self.post("/logout")
+
+        # 2. 检查 HTTP 状态
+        response.raise_for_status()
+
+        # 3. 解析业务响应
+        result = response.json()
+
+        # 4. 验证退出是否成功
+        if result.get("code") != 200:
+            message = result.get("msg", "未知错误")
+            logger.error("退出登录失败：%s", message)
+            raise RuntimeError(f"退出登录失败：{message}")
+
+        # 5. 服务端退出成功后，清除客户端认证请求头
+        self.session.headers.pop(
+            "Authorization",
+            None
+        )
+
+        logger.info("退出登录成功，客户端 Authorization 已清除")
+
+        return result
